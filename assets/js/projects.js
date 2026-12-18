@@ -1,72 +1,72 @@
-// 1. I DATI: per aggiungere un progetto basta aggiungere un oggetto a questa lista.
-const progetti = [
+// 1. DATA: to add a project, just add an object to this list.
+const projects = [
   {
-    titolo: "Graffiti VR",
-    descrizione: "Sandbox di graffiti in realtà virtuale per Meta Quest: spray, pennarello, rullo e gomma dipingono direttamente sulle texture di un tetto, con teletrasporto e presa a due mani.",
-    tag: ["Unity 6", "C#", "URP", "XR Interaction Toolkit", "Meta Quest"],
+    title: "Graffiti VR",
+    description: "Virtual-reality graffiti sandbox for Meta Quest: spray can, marker, roller and eraser paint directly onto the textures of a rooftop scene, with teleportation and two-hand grab & scale.",
+    tags: ["Unity 6", "C#", "URP", "XR Interaction Toolkit", "Meta Quest"],
     link: "https://github.com/MrZio/Graffiti-VR"
   },
   {
-    titolo: "Tesi: applicazione XR medica",
-    descrizione: "App per Magic Leap 2 con riconoscimento facciale on-device per identificare il paziente e una dashboard clinica interattiva con cartelle e dati di patologia.",
-    tag: ["Unity", "C#", "Magic Leap 2", "Unity Sentis", "ArcFace ONNX"],
+    title: "Thesis: XR medical application",
+    description: "Magic Leap 2 app with on-device face recognition to identify patients and an interactive clinical dashboard for health records and pathology data.",
+    tags: ["Unity", "C#", "Magic Leap 2", "Unity Sentis", "ArcFace ONNX"],
     link: "https://github.com/MrZio/Magic-Leap-2-XR-Application-"
   },
   {
-    titolo: "Scalable Rendering",
-    descrizione: "Renderer a tile per un museo virtuale che mantiene un frame rate interattivo su modelli ad alta risoluzione: LOD offline (clustering, QEM) e selezione greedy con budget di triangoli per frame.",
-    tag: ["C++", "OpenGL", "GLSL"],
+    title: "Scalable Rendering",
+    description: "Tile-based virtual-museum renderer that keeps an interactive frame rate on high-resolution models: offline LOD generation (vertex clustering, QEM) and a greedy LOD selector under a per-frame triangle budget.",
+    tags: ["C++", "OpenGL", "GLSL"],
     link: "https://github.com/MrZio/Scalable-Rendering-Project"
   },
   {
-    titolo: "Procedural Planets",
-    descrizione: "Generatore real-time di pianeti procedurali: cubed sphere, rumore 3D a più strati, simulazione dell'atmosfera e LOD dinamico.",
-    tag: ["Unity", "C#", "Shader"],
+    title: "Procedural Planets",
+    description: "Real-time procedural planet generator: cubed-sphere meshes, layered 3D noise, atmospheric scattering and dynamic LOD.",
+    tags: ["Unity", "C#", "Shaders"],
     link: "https://github.com/MrZio/Procedural-planets"
   },
   {
-    titolo: "SMDE: simulazione di code",
-    descrizione: "Simulatore a eventi discreti di code (notazione di Kendall) in Python, con generatore pseudo-casuale validato in R con test statistici e un modello GPSS indipendente.",
-    tag: ["Python", "R", "GPSS"],
+    title: "SMDE: queue simulation",
+    description: "Event-driven queue simulator (Kendall notation) in Python, with a pseudo-random generator validated in R through statistical tests and an independent GPSS model for cross-validation.",
+    tags: ["Python", "R", "GPSS"],
     link: "https://github.com/MrZio/SMDE-Simulation"
   },
   {
-    titolo: "AMMM: ottimizzazione",
-    descrizione: "Progetto del corso Algorithmic Methods for Mathematical Models: modello CPLEX ed euristiche greedy, local search e GRASP.",
-    tag: ["Python", "CPLEX", "Euristiche"],
+    title: "AMMM: optimization",
+    description: "Course project for Algorithmic Methods for Mathematical Models: CPLEX model plus greedy, local search and GRASP heuristics.",
+    tags: ["Python", "CPLEX", "Heuristics"],
     link: "https://github.com/MrZio/AMMM_courseProject"
   }
 ];
 
-// 2. LA GRAFICA: trasforma UN progetto in una scheda.
-// Uso textContent (non innerHTML): il testo resta testo e non viene mai letto come HTML.
-function creaScheda(p) {
-  const scheda = document.createElement("article");
-  scheda.className = "project-card";
+// 2. RENDERING: turns ONE project into a card.
+// textContent (not innerHTML): text stays text and is never parsed as HTML.
+function createCard(p) {
+  const card = document.createElement("article");
+  card.className = "project-card";
 
-  const titolo = document.createElement("h3");
-  titolo.textContent = p.titolo;
+  const title = document.createElement("h3");
+  title.textContent = p.title;
 
-  const testo = document.createElement("p");
-  testo.textContent = p.descrizione;
+  const text = document.createElement("p");
+  text.textContent = p.description;
 
-  const tag = document.createElement("ul");
-  tag.className = "project-tags";
-  p.tag.forEach(function (nome) {
+  const tags = document.createElement("ul");
+  tags.className = "project-tags";
+  p.tags.forEach(function (name) {
     const li = document.createElement("li");
-    li.textContent = nome;
-    tag.append(li);
+    li.textContent = name;
+    tags.append(li);
   });
 
   const link = document.createElement("a");
   link.href = p.link;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "Vedi il codice →";
+  link.textContent = "View the code →";
 
-  scheda.append(titolo, testo, tag, link);
-  return scheda;
+  card.append(title, text, tags, link);
+  return card;
 }
 
-// 3. IL COLLEGAMENTO: una scheda per ogni progetto, dentro la griglia.
-document.getElementById("griglia").append(...progetti.map(creaScheda));
+// 3. WIRING: one card per project, inside the grid.
+document.getElementById("project-grid").append(...projects.map(createCard));
